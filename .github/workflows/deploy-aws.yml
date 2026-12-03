@@ -16,6 +16,20 @@ jobs:
       ECS_SERVICE: backend-ordinario
 
     steps:
+      - name: Comprobar que GitHub entrega los secretos
+        env:
+          ACCESS_KEY: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          SECRET_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        run: |
+          if [ -z "$ACCESS_KEY" ]; then
+            echo '::error::Falta el secret AWS_ACCESS_KEY_ID en este repositorio'
+            exit 1
+          fi
+          if [ -z "$SECRET_KEY" ]; then
+            echo '::error::Falta el secret AWS_SECRET_ACCESS_KEY en este repositorio'
+            exit 1
+          fi
+
       - name: Descargar código
         uses: actions/checkout@v7
 
